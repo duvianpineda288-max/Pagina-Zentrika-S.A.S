@@ -1,1 +1,0 @@
-# Pagina-Zentrika-S.A.S
