@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENTRIKA S.A.S. · Calculadora Financiera 8.1</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f5efe4'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%23cda14a' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='44' r='11' fill='%23e5b33c'/%3E%3Cg stroke='%23e5b33c' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='50' y1='20' x2='50' y2='28'/%3E%3Cline x1='50' y1='60' x2='50' y2='68'/%3E%3Cline x1='26' y1='44' x2='34' y2='44'/%3E%3Cline x1='66' y1='44' x2='74' y2='44'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#eef2f7; --card:#ffffff; --ink:#0f2438; --muted:#64748b;
+    --line:#dbe3ec; --teal:#0e7c86; --teal-d:#0a5d64; --amber:#e8963a;
+    --gold:#c8962e; --gold-light:#e5b33c; --cream:#f5efe4;
+    --red:#c9483f; --green:#1f9d6b; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}
+  header.topbar{
+    background:linear-gradient(120deg,#0a5d64,#0e7c86 55%,#12a1a8);
+    color:#fff;padding:14px 26px;display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:16px;box-shadow:0 4px 18px rgba(10,93,100,.25);
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+  .logo-badge{
+    background:var(--cream);
+    border:1px solid rgba(200,150,46,.45);
+    border-radius:14px;
+    padding:4px 8px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+    transition:transform .2s;
+  }
+  .logo-badge:hover{transform:scale(1.03)}
+  .logo-badge svg{display:block;width:132px;height:auto}
+  .brand-text h1{margin:0;font-size:19px;letter-spacing:.5px}
+  .brand-text p{margin:3px 0 0;font-size:12.5px;opacity:.88}
+  .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
+  }
+  .tag.gold{
+    background:rgba(229,179,60,.22);border-color:rgba(229,179,60,.6);
+    color:#fff6dc;
+  }
+  nav.tabs{display:flex;gap:8px;padding:14px 22px 0;flex-wrap:wrap}
+  .tab{
+    border:none;background:#dbe6ef;color:#33526b;font-weight:600;font-size:13.5px;
+    padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;transition:.18s;
+  }
+  .tab:hover{background:#cbdcea}
+  .tab.active{background:var(--card);color:var(--teal-d);box-shadow:0 -3px 0 var(--gold) inset}
+  main{padding:22px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .panel-head{margin-bottom:16px}
+  .panel-head h2{margin:0;font-size:21px;color:var(--teal-d)}
+  .panel-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:0 2px 10px rgba(15,36,56,.05);margin-bottom:18px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;color:var(--teal-d);
+    border-bottom:2px solid #eef3f7;padding-bottom:9px;letter-spacing:.3px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  @media(max-width:860px){.two-col{grid-template-columns:1fr}}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:#3c5568;margin-bottom:5px}
+  input,select,textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+    font-size:14px;font-family:inherit;background:#fbfdff;color:var(--ink);outline:none;transition:.15s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,134,.13);background:#fff}
+  input:disabled{background:#eef2f6;color:#94a3b8;cursor:not-allowed}
+  textarea{resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{
+    border:none;border-radius:10px;padding:11px 20px;font-size:13.5px;font-weight:700;
+    cursor:pointer;background:var(--teal);color:#fff;transition:.18s;font-family:inherit;
+  }
+  .btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+  .btn.ghost{background:#eaf1f6;color:var(--teal-d)}
+  .btn.ghost:hover{background:#dbe8f0}
+  .btn.warn{background:var(--amber);color:#3d2400}
+  .btn.warn:hover{background:#d4862c}
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+  .res{
+    background:linear-gradient(160deg,#f7fbfd,#eef6f8);border:1px solid #d9e8ed;
+    border-radius:11px;padding:13px 14px;display:flex;flex-direction:column;gap:3px;
+  }
+  .res-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
+  .res-value{font-size:19px;font-weight:800;color:var(--teal-d);word-break:break-word}
+  .res-sub{font-size:11.5px;color:var(--muted)}
+  .res.highlight{background:linear-gradient(160deg,#fff6e8,#ffeed6);border-color:#f0d3a8}
+  .res.highlight .res-value{color:#a35a00}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #eef3f7}
+  th{
+    background:#f2f7fa;color:#33526b;font-weight:700;font-size:11.8px;
+    text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;z-index:2;
+  }
+  td:first-child,th:first-child{text-align:center}
+  tbody tr:hover{background:#f6fbfd}
+  tbody tr:last-child td{font-weight:800;background:#f0f8f8}
+  .table-wrap{max-height:430px;overflow:auto;border-radius:10px;border:1px solid #eef3f7}
+  .note{
+    font-size:12.5px;color:var(--muted);background:#f5f9fb;border-left:4px solid var(--teal);
+    padding:10px 14px;border-radius:0 9px 9px 0;margin-top:12px;
+  }
+  .note b{color:var(--teal-d)}
+  canvas{width:100%;display:block;border-radius:10px;background:#fbfdff}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  footer{
+    padding:22px 26px;color:var(--muted);font-size:12.3px;text-align:center;
+    border-top:3px solid var(--gold);background:#fff;
+  }
+  .footer-brand{
+    display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;
+    flex-wrap:wrap;
+  }
+  .footer-brand svg{width:78px;height:auto;display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- LOGO ZENTRIKA (SVG vectorial basado en la imagen) -->
+    <div class="logo-badge" title="ZENTRIKA - Protector Solar">
+      <svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZENTRIKA Protector Solar">
+        <rect width="300" height="205" rx="10" fill="#f5efe4"/>
+        <!-- Círculo exterior -->
+        <circle cx="150" cy="100" r="84" fill="none" stroke="#cda14a" stroke-width="1.6"/>
+        <!-- Sol central -->
+        <g transform="translate(150,60)">
+          <circle cx="0" cy="0" r="15" fill="#e5b33c"/>
+          <!-- Rayos cardinales largos -->
+          <polygon points="0,-18 -2.4,-52 2.4,-52" fill="#e5b33c"/>
+          <polygon points="0,18 -2.4,52 2.4,52" fill="#e5b33c"/>
+          <polygon points="-18,0 -52,-2.4 -52,2.4" fill="#e5b33c"/>
+          <polygon points="18,0 52,-2.4 52,2.4" fill="#e5b33c"/>
+          <!-- Rayos diagonales medios -->
+          <g transform="rotate(45)">
+            <polygon points="0,-18 -2.1,-47 2.1,-47" fill="#e5b33c"/>
+            <polygon points="0,18 -2.1,47 2.1,47" fill="#e5b33c"/>
+            <polygon points="-18,0 -47,-2.1 -47,2.1" fill="#e5b33c"/>
+            <polygon points="18,0 47,-2.1 47,2.1" fill="#e5b33c"/>
+          </g>
+          <!-- Rayos intermedios cortos -->
+          <g transform="rotate(22.5)">
+            <polygon points="0,-17 -1.6,-35 1.6,-35" fill="#e5b33c"/>
+            <polygon points="0,17 -1.6,35 1.6,35" fill="#e5b33c"/>
+            <polygon points="-17,0 -35,-1.6 -35,1.6" fill="#e5b33c"/>
+            <polygon points="17,0 35,-1.6 35,1.6" fill="#e5b33c"/>
+          </g>
+          <g transform="rotate(67.5)">
+            <polygon points="0,-17 -1.6,-35 1.6,-35" fill="#e5b33c"/>
+            <polygon points="0,17 -1.6,35 1.6,35" fill="#e5b33c"/>
+            <polygon points="-17,0 -35,-1.6 -35,1.6" fill="#e5b33c"/>
+            <polygon points="17,0 35,-1.6 35,1.6" fill="#e5b33c"/>
+          </g>
+        </g>
+        <!-- Nombre ZENTRIKA -->
+        <text x="152" y="128" text-anchor="middle"
+              font-family="'Montserrat','Segoe UI',Arial,sans-serif"
+              font-size="40" font-weight="700" letter-spacing="10" fill="#c8962e">ZENTRIKA</text>
+        <!-- Línea horizontal -->
+        <line x1="80" y1="141" x2="220" y2="141" stroke="#cda14a" stroke-width="1.5"/>
+        <!-- Subtítulo -->
+        <text x="152" y="160" text-anchor="middle"
+              font-family="'Montserrat','Segoe UI',Arial,sans-serif"
+              font-size="10.5" font-weight="600" letter-spacing="4.6" fill="#b88728">PROTECTOR SOLAR</text>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>ZENTRIKA S.A.S.</h1>
+      <p>Protección que brilla contigo · NIT 830.137.433-2 · Ficha 3533601-2</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="tag gold">8.1 · Aplicación web financiera</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="tasas">1. Tasas de interés</button>
+  <button class="tab" data-tab="tvm">2. Valor del dinero</button>
+  <button class="tab" data-tab="diagrama">3. Diagrama económico</button>
+  <button class="tab" data-tab="amortizacion">4. Amortización</button>
+</nav>
+
+<main>
+
+<!-- ===================== 1. TASAS ===================== -->
+<section class="panel active" id="panel-tasas">
+  <div class="panel-head">
+    <h2>Conversión de tasas de interés</h2>
+    <p>Nominal ⇄ Efectiva · Anual ⇄ Periódica · Vencida ⇄ Anticipada</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Datos de entrada</h3>
+      <div class="field">
+        <label>Valor de la tasa (%)</label>
+        <input id="tasaValor" type="text" value="15" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Tipo de tasa</label>
+        <select id="tasaTipo">
+          <option value="nominal">Nominal</option>
+          <option value="efectiva">Efectiva</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Periodicidad de la tasa (capitalización si es nominal)</label>
+        <select id="tasaFreq"></select>
+      </div>
+      <div class="field">
+        <label>Modalidad</label>
+        <select id="tasaMod">
+          <option value="vencida">Vencida</option>
+          <option value="anticipada">Anticipada</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnTasas">Convertir</button>
+        <button class="btn ghost" id="btnTasasZ">Crédito ZENTRIKA (15 % E.A.)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Resultados de la conversión</h3>
+      <div id="tasasRes" class="res-grid"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tabla de equivalencias entre tasas</h3>
+    <div class="table-wrap" id="tasasTabla"></div>
+    <div class="note">
+      <b>Convención:</b> las tasas nominales se dividen por la frecuencia de capitalización
+      (i<sub>per</sub> = i<sub>nom</sub> / m). Para pasar de anticipada a vencida se usa
+      i<sub>v</sub> = i<sub>a</sub> / (1 − i<sub>a</sub>). La tasa efectiva anual se obtiene como
+      EA = (1 + i<sub>per</sub>)<sup>m</sup> − 1.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. TVM ===================== -->
+<section class="panel" id="panel-tvm">
+  <div class="panel-head">
+    <h2>Valor del dinero en el tiempo</h2>
+    <p>Valor presente, valor futuro y anualidades (vencidas y anticipadas)</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Variables del problema</h3>
+      <div class="field">
+        <label>¿Qué deseas calcular?</label>
+        <select id="tvmUnknown">
+          <option value="vf">Valor Futuro (VF)</option>
+          <option value="vp">Valor Presente (VP)</option>
+          <option value="pmt" selected>Cuota / Anualidad (PMT)</option>
+          <option value="n">Número de periodos (n)</option>
+          <option value="i">Tasa de interés del periodo (i)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Valor Presente (VP) — periodo 0</label>
+        <input id="tvmVP" type="text" value="30000000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Valor Futuro (VF) — periodo n</label>
+        <input id="tvmFV" type="text" value="0" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Cuota periódica (PMT)</label>
+        <input id="tvmPMT" type="text" value="" placeholder="—" inputmode="decimal" disabled>
+      </div>
+      <div class="field">
+        <label>Número de periodos (n)</label>
+        <input id="tvmN" type="text" value="48" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Tasa de interés del periodo (%)</label>
+        <input id="tvmI" type="text" value="1.1715" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Tipo de anualidad</label>
+        <select id="tvmTipo">
+          <option value="vencida">Vencida (pagos al final del periodo)</option>
+          <option value="anticipada">Anticipada (pagos al inicio del periodo)</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnTVM">Calcular</button>
+        <button class="btn ghost" id="btnTVMZ">Cargar crédito ZENTRIKA</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Resultado</h3>
+      <div id="tvmRes" class="res-grid"></div>
+      <div id="tvmExplica" class="note" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. DIAGRAMA ===================== -->
+<section class="panel" id="panel-diagrama">
+  <div class="panel-head">
+    <h2>Diagrama económico</h2>
+    <p>Representación gráfica de los flujos de caja en el tiempo</p>
+  </div>
+
+  <div class="card">
+    <h3>Flujos de caja</h3>
+    <div class="grid-4">
+      <div class="field">
+        <label>Número de periodos (n)</label>
+        <input id="dgN" type="text" value="48" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Flujo periodo 0 (VP)</label>
+        <input id="dgVP" type="text" value="30000000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Flujo periódico (1 a n)</label>
+        <input id="dgPMT" type="text" value="-820682" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Flujo periodo n (VF)</label>
+        <input id="dgVF" type="text" value="0" inputmode="decimal">
+      </div>
+    </div>
+    <div class="field">
+      <label>Flujos adicionales — una línea por flujo con formato <code>periodo:valor</code>
+        (ej. <code>12:-500000</code>)</label>
+      <textarea id="dgExtra" rows="2" placeholder="12:-500000"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnDiag">Dibujar diagrama</button>
+      <button class="btn ghost" id="btnDiagZ">Ejemplo ZENTRIKA (crédito 48 meses)</button>
+    </div>
+    <div class="note">
+      <b>Convención de signos:</b> los valores <b>positivos</b> se dibujan como flechas hacia
+      arriba (ingresos) y los <b>negativos</b> como flechas hacia abajo (egresos).
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Diagrama de flujo de caja</h3>
+    <canvas id="diagCanvas"></canvas>
+    <div class="legend">
+      <span><i style="background:#0e7c86"></i>Ingreso (flujo positivo)</span>
+      <span><i style="background:#c9483f"></i>Egreso (flujo negativo)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. AMORTIZACIÓN ===================== -->
+<section class="panel" id="panel-amortizacion">
+  <div class="panel-head">
+    <h2>Tablas de amortización</h2>
+    <p>Cuota constante (sistema francés) y cuota decreciente (abono constante a capital)</p>
+  </div>
+
+  <div class="card">
+    <h3>Parámetros del crédito</h3>
+    <div class="grid-4">
+      <div class="field">
+        <label>Monto del crédito ($)</label>
+        <input id="amP" type="text" value="30000000" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Tasa efectiva anual (%)</label>
+        <input id="amEA" type="text" value="15" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label>Periodicidad de pago</label>
+        <select id="amFreq"></select>
+      </div>
+      <div class="field">
+        <label>Número de cuotas</label>
+        <input id="amN" type="text" value="48" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>Sistema de amortización</label>
+        <select id="amTipo">
+          <option value="constante">Cuota constante (francesa)</option>
+          <option value="decreciente">Cuota decreciente (abono constante a capital)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnAm">Generar tabla</button>
+      <button class="btn ghost" id="btnAmZ">Crédito ZENTRIKA — Bancolombia</button>
+      <button class="btn warn" id="btnAmCSV">Exportar CSV</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Resumen</h3>
+    <div id="amRes" class="res-grid"></div>
+  </div>
+
+  <div class="card">
+    <h3>Composición de la cuota (interés vs. capital)</h3>
+    <canvas id="amChart"></canvas>
+    <div class="legend">
+      <span><i style="background:#e8963a"></i>Interés</span>
+      <span><i style="background:#0e7c86"></i>Abono a capital</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tabla de amortización</h3>
+    <div class="table-wrap" id="amTabla"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <!-- Mini logo en el pie -->
+    <svg viewBox="0 0 300 205" xmlns="http://www.w3.org/2000/svg" aria-label="ZENTRIKA Protector Solar">
+      <rect width="300" height="205" rx="12" fill="#f5efe4"/>
+      <circle cx="150" cy="100" r="84" fill="none" stroke="#cda14a" stroke-width="2"/>
+      <g transform="translate(150,60)">
+        <circle cx="0" cy="0" r="15" fill="#e5b33c"/>
+        <polygon points="0,-18 -2.4,-52 2.4,-52" fill="#e5b33c"/>
+        <polygon points="0,18 -2.4,52 2.4,52" fill="#e5b33c"/>
+        <polygon points="-18,0 -52,-2.4 -52,2.4" fill="#e5b33c"/>
+        <polygon points="18,0 52,-2.4 52,2.4" fill="#e5b33c"/>
+        <g transform="rotate(45)">
+          <polygon points="0,-18 -2.1,-47 2.1,-47" fill="#e5b33c"/>
+          <polygon points="0,18 -2.1,47 2.1,47" fill="#e5b33c"/>
+          <polygon points="-18,0 -47,-2.1 -47,2.1" fill="#e5b33c"/>
+          <polygon points="18,0 47,-2.1 47,2.1" fill="#e5b33c"/>
+        </g>
+      </g>
+      <text x="152" y="128" text-anchor="middle" font-family="'Montserrat','Segoe UI',Arial,sans-serif"
+            font-size="40" font-weight="700" letter-spacing="10" fill="#c8962e">ZENTRIKA</text>
+      <line x1="80" y1="141" x2="220" y2="141" stroke="#cda14a" stroke-width="1.5"/>
+      <text x="152" y="160" text-anchor="middle" font-family="'Montserrat','Segoe UI',Arial,sans-serif"
+            font-size="10.5" font-weight="600" letter-spacing="4.6" fill="#b88728">PROTECTOR SOLAR</text>
+    </svg>
+    <span><b>ZENTRIKA S.A.S.</b> · NIT 830.137.433-2 · Calle 12 # 7-80, Bogotá D.C. · zentrikasas@gmail.com</span>
+  </div>
+  Aplicación web de cálculos financieros · Sección 8.1 del informe integrado · Ficha 3533601-2
+</footer>
+
+<script>
+/* ============================================================
+   UTILIDADES GENERALES
+   ============================================================ */
+const $ = s => document.querySelector(s);
+
+function parseNum(str){
+  if(str === null || str === undefined) return NaN;
+  let s = String(str).trim();
+  if(s === '') return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  s = s.replace(',', '.');
+  const v = parseFloat(s);
+  return isFinite(v) ? v : NaN;
+}
+const numEl = el => parseNum(el.value);
+
+const money = (v, d = 2) => (v === null || !isFinite(v)) ? '—'
+  : new Intl.NumberFormat('es-CO', {minimumFractionDigits: d, maximumFractionDigits: d}).format(v);
+const money0 = v => money(v, 0);
+
+const pctf = (v, d = 4) => (v === null || !isFinite(v)) ? '—'
+  : (v * 100).toLocaleString('es-CO', {minimumFractionDigits: d, maximumFractionDigits: d}) + ' %';
+
+function shortMoney(v){
+  const a = Math.abs(v);
+  if(a >= 1e9) return (v / 1e9).toFixed(1) + ' MM';
+  if(a >= 1e6) return (v / 1e6).toFixed(1) + ' M';
+  if(a >= 1e3) return (v / 1e3).toFixed(0) + ' k';
+  return v.toFixed(0);
+}
+
+function resCard(label, value, sub, highlight){
+  return `<div class="res${highlight ? ' highlight' : ''}">
+    <span class="res-label">${label}</span>
+    <strong class="res-value">${value}</strong>
+    ${sub ? `<span class="res-sub">${sub}</span>` : ''}
+  </div>`;
+}
+
+/* ============================================================
+   FRECUENCIAS DE CONVERSIÓN
+   ============================================================ */
+const FREQS = [
+  {key:'anual',         label:'Anual',              m:1},
+  {key:'semestral',     label:'Semestral',          m:2},
+  {key:'cuatrimestral', label:'Cuatrimestral',      m:3},
+  {key:'trimestral',    label:'Trimestral',         m:4},
+  {key:'bimestral',     label:'Bimestral',          m:6},
+  {key:'mensual',       label:'Mensual',            m:12},
+  {key:'quincenal',     label:'Quincenal',          m:24},
+  {key:'semanal',       label:'Semanal',            m:52},
+  {key:'diaria360',     label:'Diaria (año 360)',   m:360},
+  {key:'diaria365',     label:'Diaria (año 365)',   m:365}
+];
+const freqByKey = k => FREQS.find(f => f.key === k) || FREQS[0];
+
+function fillFreqSelect(sel, selectedKey){
+  sel.innerHTML = FREQS.map(f =>
+    `<option value="${f.key}"${f.key === selectedKey ? ' selected' : ''}>${f.label}</option>`
+  ).join('');
+}
+
+/* ============================================================
+   PESTAÑAS
+   ============================================================ */
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('#panel-' + btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'diagrama') drawDiagram();
+    if(btn.dataset.tab === 'amortizacion') renderAmortizacion();
+  });
+});
+
+/* ============================================================
+   1. CONVERSIÓN DE TASAS
+   ============================================================ */
+function periodicVencida(value, tipo, m, modalidad){
+  let i = (tipo === 'nominal') ? value / m : value;
+  if(modalidad === 'anticipada') i = i / (1 - i);
+  return i;
+}
+
+function renderTasas(){
+  const valor = numEl($('#tasaValor')) / 100;
+  const tipo = $('#tasaTipo').value;
+  const f = freqByKey($('#tasaFreq').value);
+  const mod = $('#tasaMod').value;
+  const cont = $('#tasasRes');
+  const tabla = $('#tasasTabla');
+
+  if(!isFinite(valor)){
+    cont.innerHTML = `<div class="note">⚠ Ingresa un valor numérico válido para la tasa.</div>`;
+    tabla.innerHTML = '';
+    return;
+  }
+
+  const m = f.m;
+  const ip = periodicVencida(valor, tipo, m, mod);
+
+  if(!(ip > -1) || ip >= 1){
+    cont.innerHTML = `<div class="note">⚠ La tasa ingresada produce un valor periódico no válido.
+      Revisa el valor y la modalidad (una tasa anticipada debe ser menor a 100 % del periodo).</div>`;
+    tabla.innerHTML = '';
+    return;
+  }
+
+  const ea   = Math.pow(1 + ip, m) - 1;
+  const ipa  = ip / (1 + ip);
+  const nomV = ip * m;
+  const nomA = ipa * m;
+  const eaA  = (1 - ipa) <= 0 ? NaN : 1 / Math.pow(1 - ipa, m) - 1;
+
+  cont.innerHTML =
+    resCard('Tasa periódica vencida', pctf(ip, 6), `Periodicidad: ${f.label.toLowerCase()}`) +
+    resCard('Tasa periódica anticipada', pctf(ipa, 6), 'Equivalente anticipada') +
+    resCard('Tasa efectiva anual (EA)', pctf(ea, 6), 'Base anual vencida', true) +
+    resCard('Tasa nominal anual', pctf(nomV, 6), `Capitalización ${f.label.toLowerCase()}`) +
+    resCard('Tasa nominal anual anticipada', pctf(nomA, 6), 'Modalidad anticipada') +
+    resCard('Efectiva anual anticipada', isFinite(eaA) ? pctf(eaA, 6) : '—', 'Equivalente anual anticipada');
+
+  let html = `<table><thead><tr>
+      <th>Periodicidad</th><th>m</th><th>Periódica vencida</th>
+      <th>Periódica anticipada</th><th>Efectiva anual</th><th>Nominal anual</th>
+    </tr></thead><tbody>`;
+  FREQS.forEach(fr => {
+    const iv  = Math.pow(1 + ea, 1 / fr.m) - 1;
+    const ia  = iv / (1 + iv);
+    const eaF = Math.pow(1 + iv, fr.m) - 1;
+    const nom = iv * fr.m;
+    const mark = fr.key === f.key ? ' style="background:#fff6e8;font-weight:800"' : '';
+    html += `<tr${mark}>
+      <td>${fr.label}</td>
+      <td>${fr.m}</td>
+      <td>${pctf(iv, 5)}</td>
+      <td>${pctf(ia, 5)}</td>
+      <td>${pctf(eaF, 5)}</td>
+      <td>${pctf(nom, 5)}</td>
+    </tr>`;
+  });
+  html += `</tbody></table>`;
+  tabla.innerHTML = html;
+}
+
+$('#btnTasas').addEventListener('click', renderTasas);
+$('#btnTasasZ').addEventListener('click', () => {
+  $('#tasaValor').value = '15';
+  $('#tasaTipo').value = 'efectiva';
+  $('#tasaFreq').value = 'anual';
+  $('#tasaMod').value = 'vencida';
+  renderTasas();
+});
+['tasaValor','tasaTipo','tasaFreq','tasaMod'].forEach(id => {
+  $('#' + id).addEventListener('change', renderTasas);
+});
+
+/* ============================================================
+   2. VALOR DEL DINERO EN EL TIEMPO
+   ============================================================ */
+function annuityFactor(i, n, due){
+  if(Math.abs(i) < 1e-12) return n;
+  return ((Math.pow(1 + i, n) - 1) / i) * (due ? (1 + i) : 1);
+}
+
+function bisect(f, lo, hi, iters = 200){
+  let flo = f(lo), fhi = f(hi);
+  if(!isFinite(flo) || !isFinite(fhi) || flo * fhi > 0) return null;
+  for(let k = 0; k < iters; k++){
+    const mid = (lo + hi) / 2, fm = f(mid);
+    if(!isFinite(fm)) return null;
+    if(flo * fm <= 0){ hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+  }
+  return (lo + hi) / 2;
+}
+
+function scanRoot(f, lo, hi, steps = 4000){
+  let px = lo, py = f(lo);
+  if(py === 0) return lo;
+  for(let k = 1; k <= steps; k++){
+    const x = lo + (hi - lo) * k / steps;
+    const y = f(x);
+    if(isFinite(py) && isFinite(y) && py * y < 0) return bisect(f, px, x);
+    px = x; py = y;
+  }
+  return null;
+}
+
+function syncTVM(){
+  const u = $('#tvmUnknown').value;
+  const map = {vp:'tvmVP', fv:'tvmFV', pmt:'tvmPMT', n:'tvmN', i:'tvmI'};
+  Object.entries(map).forEach(([k, id]) => {
+    const el = $('#' + id);
+    if(k === u){ el.disabled = true; el.value = ''; el.placeholder = '—'; }
+    else { el.disabled = false; }
+  });
+}
+$('#tvmUnknown').addEventListener('change', syncTVM);
+
+function calcTVM(){
+  const u   = $('#tvmUnknown').value;
+  const due = $('#tvmTipo').value === 'anticipada';
+  const pv  = numEl($('#tvmVP'));
+  const fv  = numEl($('#tvmFV'));
+  const pmt = numEl($('#tvmPMT'));
+  const n   = numEl($('#tvmN'));
+  const i   = numEl($('#tvmI')) / 100;
+  const cont = $('#tvmRes');
+  const exp  = $('#tvmExplica');
+
+  let res = null, ok = true;
+
+  if(u === 'vf'){
+    if(![pv, pmt, n, i].every(isFinite)) ok = false;
+    else res = pv * Math.pow(1 + i, n) + pmt * annuityFactor(i, n, due);
+  }
+  else if(u === 'vp'){
+    if(![fv, pmt, n, i].every(isFinite)) ok = false;
+    else res = (fv - pmt * annuityFactor(i, n, due)) / Math.pow(1 + i, n);
+  }
+  else if(u === 'pmt'){
+    if(![pv, fv, n, i].every(isFinite)) ok = false;
+    else {
+      const F = annuityFactor(i, n, due);
+      res = Math.abs(F) < 1e-12 ? null : (fv - pv * Math.pow(1 + i, n)) / F;
+    }
+  }
+  else if(u === 'n'){
+    if(![pv, fv, pmt, i].every(isFinite)) ok = false;
+    else if(Math.abs(i) < 1e-12){
+      res = (pmt === 0) ? null : (fv - pv) / pmt;
+    } else {
+      const f = x => pv * Math.pow(1 + i, x) + pmt * annuityFactor(i, x, due) - fv;
+      res = scanRoot(f, 1e-6, 1200, 4000);
+    }
+  }
+  else {
+    if(![pv, fv, pmt, n].every(isFinite)) ok = false;
+    else {
+      const f = t => pv * Math.pow(1 + t, n) + pmt * annuityFactor(t, n, due) - fv;
+      res = scanRoot(f, 0, 5, 4000);
+      if(res === null) res = scanRoot(f, -0.99, 0, 4000);
+    }
+  }
+
+  if(!ok || res === null || !isFinite(res)){
+    cont.innerHTML = `<div class="note">⚠ No fue posible calcular la variable seleccionada.
+      Verifica que los demás campos estén completos y que exista una solución matemática.</div>`;
+    exp.style.display = 'none';
+    return;
+  }
+
+  if(u === 'i'){
+    cont.innerHTML = resCard('Tasa del periodo', pctf(res, 5), 'Equivalente periódica vencida', true);
+    exp.style.display = 'block';
+    exp.innerHTML = `<b>Verificación:</b> con VP = ${money0(pv)}, PMT = ${money0(pmt)} y n = ${n},
+      la tasa que iguala el valor futuro de ${money0(fv)} es <b>${pctf(res, 5)}</b> por periodo.`;
+  }
+  else if(u === 'n'){
+    cont.innerHTML = resCard('Número de periodos', res.toFixed(2), 'Periodos necesarios', true);
+    exp.style.display = 'block';
+    exp.innerHTML = `<b>Verificación:</b> se requieren <b>${res.toFixed(2)}</b> periodos para
+      alcanzar un valor futuro de ${money0(fv)}.`;
+  }
+  else if(u === 'pmt'){
+    cont.innerHTML =
+      resCard('Cuota / Anualidad', money(res), `${due ? 'Anticipada' : 'Vencida'} · ${n} periodos`, true) +
+      resCard('Total pagado', money(Math.abs(res) * n), `${n} cuotas`) +
+      resCard('Intereses totales', money(Math.abs(res) * n - Math.abs(pv)), 'Costo financiero');
+    exp.style.display = 'block';
+    exp.innerHTML = `<b>Fórmula:</b> PMT = [ VF − VP·(1+i)<sup>n</sup> ] ÷
+      { [((1+i)<sup>n</sup> − 1)/i]${due ? '·(1+i)' : ''} } con i = ${pctf(i, 5)} y n = ${n}.`;
+  }
+  else if(u === 'vf'){
+    cont.innerHTML =
+      resCard('Valor Futuro (VF)', money(res), 'En el periodo ' + n, true) +
+      resCard('Rendimiento generado', money(res - pv - pmt * n), 'VF − aportes');
+    exp.style.display = 'block';
+    exp.innerHTML = `<b>Fórmula:</b> VF = VP·(1+i)<sup>n</sup> + PMT·[((1+i)<sup>n</sup> − 1)/i]${due ? '·(1+i)' : ''}`;
+  }
+  else {
+    cont.innerHTML =
+      resCard('Valor Presente (VP)', money(res), 'Valor hoy', true) +
+      resCard('Total de cuotas', money(Math.abs(pmt) * n), `${n} pagos`) +
+      resCard('Intereses implícitos', money(Math.abs(pmt) * n - Math.abs(res)), 'Costo del dinero');
+    exp.style.display = 'block';
+    exp.innerHTML = `<b>Fórmula:</b> VP = [ VF − PMT·((1+i)<sup>n</sup> − 1)/i${due ? '·(1+i)' : ''} ] ÷ (1+i)<sup>n</sup>`;
+  }
+}
+$('#btnTVM').addEventListener('click', calcTVM);
+$('#btnTVMZ').addEventListener('click', () => {
+  $('#tvmUnknown').value = 'pmt';
+  syncTVM();
+  $('#tvmVP').value = '30000000';
+  $('#tvmFV').value = '0';
+  $('#tvmN').value = '48';
+  const iMes = (Math.pow(1.15, 1/12) - 1) * 100;
+  $('#tvmI').value = iMes.toFixed(6);
+  $('#tvmTipo').value = 'vencida';
+  calcTVM();
+});
+
+/* ============================================================
+   3. DIAGRAMA ECONÓMICO
+   ============================================================ */
+function drawDiagram(){
+  const cv = $('#diagCanvas');
+  if(!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth || 820;
+  const H = 370;
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const n = Math.max(1, Math.min(600, Math.round(numEl($('#dgN')) || 1)));
+  const flows = new Map();
+  const add = (t, v) => {
+    if(!isFinite(v) || v === 0) return;
+    const tt = Math.max(0, Math.min(n, Math.round(t)));
+    flows.set(tt, (flows.get(tt) || 0) + v);
+  };
+
+  add(0, numEl($('#dgVP')));
+  add(n, numEl($('#dgVF')));
+  const pmt = numEl($('#dgPMT'));
+  if(isFinite(pmt) && pmt !== 0){
+    for(let t = 1; t <= n; t++) add(t, pmt);
+  }
+  const extra = ($('#dgExtra').value || '').split('\n');
+  extra.forEach(line => {
+    const parts = line.split(/[:;,\t]/);
+    if(parts.length >= 2){
+      const t = parseFloat(parts[0]), v = parseNum(parts[1]);
+      if(isFinite(t) && isFinite(v)) add(t, v);
+    }
+  });
+
+  const items = [...flows.entries()].sort((a, b) => a[0] - b[0]);
+  if(items.length === 0){
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Ingresa al menos un flujo de caja para dibujar el diagrama.', W / 2, H / 2);
+    return;
+  }
+
+  const padL = 66, padR = 40, padT = 40, padB = 46;
+  const plotW = W - padL - padR;
+  const axisY = padT + (H - padT - padB) * 0.42;
+  const maxUp = axisY - padT;
+  const maxDown = (H - padB) - axisY;
+  const maxLen = Math.max(30, Math.min(maxUp, maxDown));
+  const maxAbs = Math.max(...items.map(it => Math.abs(it[1])), 1);
+  const stepX = plotW / Math.max(n, 1);
+  const X = t => padL + t * stepX;
+
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(padL - 22, axisY);
+  ctx.lineTo(padL + plotW + 16, axisY);
+  ctx.stroke();
+
+  const labelEvery = Math.max(1, Math.ceil(34 / stepX));
+  ctx.font = '10.5px sans-serif';
+  ctx.textAlign = 'center';
+  for(let t = 0; t <= n; t++){
+    const x = X(t);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, axisY - 4);
+    ctx.lineTo(x, axisY + 4);
+    ctx.stroke();
+    if(t % labelEvery === 0 || t === n){
+      ctx.fillStyle = '#64748b';
+      ctx.fillText(t, x, H - padB + 22);
+    }
+  }
+  ctx.fillStyle = '#64748b';
+  ctx.textAlign = 'left';
+  ctx.fillText('periodo', padL - 60, H - padB + 22);
+
+  items.forEach(([t, v]) => {
+    const x = X(t);
+    const up = v > 0;
+    const len = Math.max(4, (Math.abs(v) / maxAbs) * maxLen);
+    const tipY = up ? axisY - len : axisY + len;
+
+    ctx.strokeStyle = up ? '#0e7c86' : '#c9483f';
+    ctx.fillStyle   = up ? '#0e7c86' : '#c9483f';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, axisY);
+    ctx.lineTo(x, tipY);
+    ctx.stroke();
+
+    const s = 6;
+    ctx.beginPath();
+    if(up){
+      ctx.moveTo(x, tipY);
+      ctx.lineTo(x - s * 0.6, tipY + s);
+      ctx.lineTo(x + s * 0.6, tipY + s);
+    } else {
+      ctx.moveTo(x, tipY);
+      ctx.lineTo(x - s * 0.6, tipY - s);
+      ctx.lineTo(x + s * 0.6, tipY - s);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    if(Math.abs(v) > 0.5){
+      const showLabel = (items.length <= 26) || (t === 0) || (t === n) ||
+                        (t % Math.max(1, Math.ceil(items.length / 14)) === 0);
+      if(showLabel){
+        ctx.font = '10.5px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = up ? '#0a5d64' : '#a33229';
+        ctx.fillText(shortMoney(v), x, up ? tipY - 6 : tipY + 14);
+      }
+    }
+  });
+
+  ctx.font = '11.5px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#0e7c86';
+  ctx.fillText('▲ Ingresos', padL - 60, 18);
+  ctx.fillStyle = '#c9483f';
+  ctx.fillText('▼ Egresos', padL + 60, 18);
+  ctx.fillStyle = '#64748b';
+  ctx.fillText(`n = ${n} periodos`, padL + 160, 18);
+}
+
+$('#btnDiag').addEventListener('click', drawDiagram);
+$('#btnDiagZ').addEventListener('click', () => {
+  const iMes = Math.pow(1.15, 1/12) - 1;
+  const cuota = 30000000 * iMes / (1 - Math.pow(1 + iMes, -48));
+  $('#dgN').value = 48;
+  $('#dgVP').value = 30000000;
+  $('#dgPMT').value = (-cuota).toFixed(0);
+  $('#dgVF').value = 0;
+  $('#dgExtra').value = '';
+  drawDiagram();
+});
+
+/* ============================================================
+   4. AMORTIZACIÓN
+   ============================================================ */
+let AM_ROWS = [];
+
+function renderAmortizacion(){
+  const P    = numEl($('#amP'));
+  const ea   = numEl($('#amEA')) / 100;
+  const fr   = freqByKey($('#amFreq').value);
+  const n    = Math.round(numEl($('#amN')));
+  const tipo = $('#amTipo').value;
+
+  const resCont  = $('#amRes');
+  const tablaCont = $('#amTabla');
+
+  if(!isFinite(P) || P <= 0 || !isFinite(ea) || !(n > 0)){
+    resCont.innerHTML = `<div class="note">⚠ Verifica los parámetros: monto mayor que cero,
+      tasa válida y número de cuotas entero positivo.</div>`;
+    tablaCont.innerHTML = '';
+    return;
+  }
+
+  const i = Math.pow(1 + ea, 1 / fr.m) - 1;
+  const rows = [];
+  let saldo = P;
+
+  if(tipo === 'constante'){
+    const cuotaBase = Math.abs(i) < 1e-12 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+    for(let k = 1; k <= n; k++){
+      const interes = saldo * i;
+      let abono = cuotaBase - interes;
+      let cuota = cuotaBase;
+      if(k === n){ abono = saldo; cuota = saldo + interes; }
+      const saldoFin = saldo - abono;
+      rows.push({
+        k, saldoIni: saldo, interes, cuota, abono,
+        saldoFin: Math.abs(saldoFin) < 1e-6 ? 0 : saldoFin
+      });
+      saldo = saldoFin;
+    }
+  } else {
+    const abonoBase = P / n;
+    for(let k = 1; k <= n; k++){
+      const interes = saldo * i;
+      let abono = abonoBase;
+      if(k === n) abono = saldo;
+      const cuota = abono + interes;
+      const saldoFin = saldo - abono;
+      rows.push({
+        k, saldoIni: saldo, interes, cuota, abono,
+        saldoFin: Math.abs(saldoFin) < 1e-6 ? 0 : saldoFin
+      });
+      saldo = saldoFin;
+    }
+  }
+
+  AM_ROWS = rows;
+
+  const totalInteres = rows.reduce((s, r) => s + r.interes, 0);
+  const totalCuota   = rows.reduce((s, r) => s + r.cuota, 0);
+  const primeraCuota = rows[0].cuota;
+  const ultimaCuota  = rows[rows.length - 1].cuota;
+
+  resCont.innerHTML =
+    resCard('Tasa periódica equivalente', pctf(i, 6), `${fr.label} · desde ${pctf(ea, 4)} E.A.`, true) +
+    resCard('Primera cuota', money(primeraCuota), 'Periodo 1') +
+    resCard('Última cuota', money(ultimaCuota), `Periodo ${n}`) +
+    resCard('Total intereses', money(totalInteres), 'Costo del crédito') +
+    resCard('Total pagado', money(totalCuota), 'Capital + intereses') +
+    resCard('Monto del crédito', money(P), `${n} cuotas ${fr.label.toLowerCase()}`);
+
+  let html = `<table><thead><tr>
+      <th>#</th><th>Saldo inicial</th><th>Interés</th>
+      <th>Cuota</th><th>Abono a capital</th><th>Saldo final</th>
+    </tr></thead><tbody>`;
+  rows.forEach(r => {
+    html += `<tr>
+      <td>${r.k}</td>
+      <td>${money(r.saldoIni, 0)}</td>
+      <td>${money(r.interes, 0)}</td>
+      <td>${money(r.cuota, 0)}</td>
+      <td>${money(r.abono, 0)}</td>
+      <td>${money(r.saldoFin, 0)}</td>
+    </tr>`;
+  });
+  html += `</tbody></table>`;
+  tablaCont.innerHTML = html;
+
+  drawAmortChart(rows);
+}
+
+function drawAmortChart(rows){
+  const cv = $('#amChart');
+  if(!cv || rows.length === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth || 800;
+  const H = 270;
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const padL = 68, padR = 18, padT = 18, padB = 30;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxTotal = Math.max(...rows.map(r => r.interes + r.abono), 1);
+
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'right';
+  for(let g = 0; g <= 4; g++){
+    const y = padT + plotH - plotH * g / 4;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText(shortMoney(maxTotal * g / 4), padL - 8, y + 4);
+  }
+
+  const bw = plotW / rows.length;
+  const barW = Math.max(1.5, bw * 0.72);
+
+  rows.forEach((r, idx) => {
+    const x = padL + idx * bw + (bw - barW) / 2;
+    const hI = plotH * (r.interes / maxTotal);
+    const hA = plotH * (r.abono / maxTotal);
+    const yBase = padT + plotH;
+
+    ctx.fillStyle = '#e8963a';
+    ctx.fillRect(x, yBase - hI, barW, hI);
+    ctx.fillStyle = '#0e7c86';
+    ctx.fillRect(x, yBase - hI - hA, barW, hA);
+  });
+
+  const labelEvery = Math.max(1, Math.ceil(rows.length / 14));
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#64748b';
+  rows.forEach((r, idx) => {
+    if(r.k % labelEvery === 0 || r.k === rows.length){
+      ctx.fillText(r.k, padL + idx * bw + bw / 2, H - 10);
+    }
+  });
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#64748b';
+  ctx.fillText('cuota', padL - 60, H - 10);
+}
+
+$('#btnAm').addEventListener('click', renderAmortizacion);
+$('#btnAmZ').addEventListener('click', () => {
+  $('#amP').value = '30000000';
+  $('#amEA').value = '15';
+  $('#amFreq').value = 'mensual';
+  $('#amN').value = '48';
+  $('#amTipo').value = 'constante';
+  renderAmortizacion();
+});
+
+$('#btnAmCSV').addEventListener('click', () => {
+  if(AM_ROWS.length === 0){ alert('Primero genera la tabla de amortización.'); return; }
+  let csv = 'Periodo;Saldo inicial;Interes;Cuota;Abono a capital;Saldo final\n';
+  AM_ROWS.forEach(r => {
+    csv += [r.k, r.saldoIni.toFixed(2), r.interes.toFixed(2),
+            r.cuota.toFixed(2), r.abono.toFixed(2), r.saldoFin.toFixed(2)].join(';') + '\n';
+  });
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'amortizacion_zentrika.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/* ============================================================
+   INICIALIZACIÓN
+   ============================================================ */
+fillFreqSelect($('#tasaFreq'), 'anual');
+fillFreqSelect($('#amFreq'), 'mensual');
+
+renderTasas();
+syncTVM();
+calcTVM();
+
+window.addEventListener('resize', () => {
+  if($('#panel-diagrama').classList.contains('active')) drawDiagram();
+  if($('#panel-amortizacion').classList.contains('active') && AM_ROWS.length) drawAmortChart(AM_ROWS);
+});
+</script>
+</body>
+</html>
